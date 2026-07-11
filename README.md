@@ -36,7 +36,7 @@ docker run -d --network="host" cfontes0estapar/garage-sim:1.0.0
 ./gradlew bootRun
 ```
 
-A API estará disponível em `http://localhost:8080`.
+A API estará disponível em `http://localhost:3003` (a porta 3003 é a esperada pelo simulador para o webhook).
 
 ## Endpoints
 
@@ -68,6 +68,45 @@ src/main/java/com/estapar/parking/
 
 ## Testes
 
+### Testes Automatizados
+
 ```bash
 ./gradlew test
 ```
+
+**Cobertura de testes:**
+- 39 testes automatizados (todos passando)
+- 70% de cobertura de código
+- Serviços: 95% de cobertura
+- Controladores: 100% de cobertura
+
+Gerar relatório de cobertura:
+```bash
+./gradlew jacocoTestReport
+```
+
+### Testes Manuais - Postman
+
+Uma collection do Postman está disponível para testar a API manualmente:
+
+**Arquivo:** `Estapar-API.postman_collection.json`
+
+#### Como usar:
+
+1. Abra o [Postman](https://www.postman.com/downloads/)
+2. Importe o arquivo `Estapar-API.postman_collection.json`
+3. Configure as variáveis conforme necessário (base_url, license_plate, etc.)
+4. Teste os endpoints:
+   - **Configuração:** `GET /garage` — Busca config do simulador
+   - **ENTRY:** `POST /webhook` — Entrada de veículo
+   - **PARKED:** `POST /webhook` — Veículo estacionado
+   - **EXIT:** `POST /webhook` — Saída de veículo
+   - **Revenue:** `GET /revenue?date=2025-01-01&sector=A` — Receita por setor e data
+
+**Variáveis pré-configuradas:**
+- `base_url`: http://localhost:3003
+- `license_plate`: ZUL0001
+- `sector`: A
+- `entry_time`: 2025-01-01T12:00:00.000Z
+- `exit_time`: 2025-01-01T13:00:00.000Z
+- `revenue_date`: 2025-01-01

@@ -6,9 +6,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
 @EnableScheduling
-public class ParkingSystemApplication {
+public class AplicacaoSistemaEstacionamento {
 
     public static void main(String[] args) {
-        SpringApplication.run(ParkingSystemApplication.class, args);
+        SpringApplication.run(AplicacaoSistemaEstacionamento.class, args);
     }
 }

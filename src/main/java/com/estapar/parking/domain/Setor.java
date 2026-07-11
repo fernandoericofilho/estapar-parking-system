@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Sector {
+public class Setor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -20,22 +20,22 @@ public class Sector {
     private String name;
 
     @Column(nullable = false)
-    private Integer maxCapacity;
+    private Integer capacidadeMaxima;
 
     @Column(nullable = false)
-    private BigDecimal basePrice;
+    private BigDecimal precoBase;
 
     @Column(nullable = false)
-    private Integer currentOccupancy = 0;
+    private Integer ocupacaoAtual = 0;
 
     @Column(nullable = false)
-    private Boolean isClosed = false;
+    private Boolean fechado = false;
 
-    public Integer getAvailableSpots() {
-        return maxCapacity - currentOccupancy;
+    public Integer obterVagasDisponiveis() {
+        return capacidadeMaxima - ocupacaoAtual;
     }
 
-    public Double getOccupancyPercentage() {
-        return (double) (currentOccupancy * 100) / maxCapacity;
+    public Double obterPercentualOcupacao() {
+        return (double) (ocupacaoAtual * 100) / capacidadeMaxima;
     }
 }

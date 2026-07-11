@@ -1,0 +1,163 @@
+{
+  "info": {
+    "name": "Estapar Parking System API",
+    "description": "Collection de testes para a API de sistema de estacionamento Estapar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Configuração",
+      "item": [
+        {
+          "name": "Buscar Configuração da Garagem",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/garage",
+              "host": ["{{base_url}}"],
+              "path": ["garage"]
+            },
+            "description": "Busca a configuração da garagem do simulador"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhook - Eventos",
+      "item": [
+        {
+          "name": "Evento ENTRY - Entrada de Veículo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"license_plate\": \"{{license_plate}}\",\n  \"event_type\": \"ENTRY\",\n  \"entry_time\": \"{{entry_time}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook",
+              "host": ["{{base_url}}"],
+              "path": ["webhook"]
+            },
+            "description": "Registra a entrada de um veículo no estacionamento"
+          },
+          "response": []
+        },
+        {
+          "name": "Evento PARKED - Veículo Estacionado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"license_plate\": \"{{license_plate}}\",\n  \"event_type\": \"PARKED\",\n  \"lat\": -23.561684,\n  \"lng\": -46.655981\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook",
+              "host": ["{{base_url}}"],
+              "path": ["webhook"]
+            },
+            "description": "Registra que o veículo foi estacionado em uma vaga específica"
+          },
+          "response": []
+        },
+        {
+          "name": "Evento EXIT - Saída de Veículo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"license_plate\": \"{{license_plate}}\",\n  \"event_type\": \"EXIT\",\n  \"exit_time\": \"{{exit_time}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/webhook",
+              "host": ["{{base_url}}"],
+              "path": ["webhook"]
+            },
+            "description": "Registra a saída de um veículo do estacionamento"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Faturamento",
+      "item": [
+        {
+          "name": "Consultar Receita por Setor e Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/revenue?date={{revenue_date}}&sector={{sector}}",
+              "host": ["{{base_url}}"],
+              "path": ["revenue"],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "{{revenue_date}}"
+                },
+                {
+                  "key": "sector",
+                  "value": "{{sector}}"
+                }
+              ]
+            },
+            "description": "Retorna a receita total por setor e data"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3003",
+      "type": "string"
+    },
+    {
+      "key": "license_plate",
+      "value": "ZUL0001",
+      "type": "string"
+    },
+    {
+      "key": "entry_time",
+      "value": "2025-01-01T12:00:00.000Z",
+      "type": "string"
+    },
+    {
+      "key": "exit_time",
+      "value": "2025-01-01T13:00:00.000Z",
+      "type": "string"
+    },
+    {
+      "key": "revenue_date",
+      "value": "2025-01-01",
+      "type": "string"
+    },
+    {
+      "key": "sector",
+      "value": "A",
+      "type": "string"
+    }
+  ]
+}

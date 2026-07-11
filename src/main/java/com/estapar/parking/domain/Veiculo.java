@@ -12,27 +12,27 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Vehicle {
+public class Veiculo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
-    private String licensePlate;
+    private String placa;
 
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "spot_id")
-    private ParkingSpot spot;
+    private VagaEstacionamento vaga;
 
     @Column(nullable = false)
-    private LocalDateTime entryTime;
+    private LocalDateTime horarioEntrada;
 
-    private LocalDateTime exitTime;
+    private LocalDateTime horarioSaida;
 
-    private BigDecimal chargeAmount;
+    private BigDecimal valorCobranca;
 
     @Column(nullable = false)
-    private Double entryOccupancyPercentage;
+    private Double percentualOcupacaoEntrada;
 
-    private BigDecimal appliedPrice;
+    private BigDecimal precoAplicado;
 }

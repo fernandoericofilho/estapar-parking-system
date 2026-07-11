@@ -10,14 +10,13 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ParkingSpot {
+public class VagaEstacionamento {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sector_id", nullable = false)
-    private Sector sector;
+    private Setor setor;
 
     @Column(nullable = false)
     private Double latitude;
@@ -26,8 +25,8 @@ public class ParkingSpot {
     private Double longitude;
 
     @Column(nullable = false)
-    private Boolean isOccupied = false;
+    private Boolean ocupada = false;
 
-    @OneToOne(mappedBy = "spot", fetch = FetchType.LAZY)
-    private Vehicle vehicle;
+    @OneToOne(mappedBy = "vaga", fetch = FetchType.LAZY)
+    private Veiculo veiculo;
 }
