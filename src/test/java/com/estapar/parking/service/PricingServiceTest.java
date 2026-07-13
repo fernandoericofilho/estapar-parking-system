@@ -10,9 +10,9 @@ import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class ServicoPrecificacaoTest {
+class PricingServiceTest {
 
-    private final ServicoPrecificacao pricingService = new ServicoPrecificacao();
+    private final PricingService pricingService = new PricingService();
 
     @ParameterizedTest
     @CsvSource({
@@ -26,51 +26,51 @@ class ServicoPrecificacaoTest {
             "99.9, 1.25",
             "100, 1.25"
     })
-    void multiplicadorPorOcupacao(double occupancy, String expectedMultiplier) {
-        assertThat(pricingService.multiplicadorPorOcupacao(occupancy))
+    void multiplierForOccupancy(double occupancy, String expectedMultiplier) {
+        assertThat(pricingService.multiplierForOccupancy(occupancy))
                 .isEqualByComparingTo(new BigDecimal(expectedMultiplier));
     }
 
     @Test
     void appliedPriceAppliesDiscountBelow25Percent() {
-        BigDecimal price = pricingService.precoAplicado(new BigDecimal("10.00"), 10);
+        BigDecimal price = pricingService.appliedPrice(new BigDecimal("10.00"), 10);
         assertThat(price).isEqualByComparingTo("9.00");
     }
 
     @Test
     void appliedPriceAppliesSurchargeAt80Percent() {
-        BigDecimal price = pricingService.precoAplicado(new BigDecimal("10.00"), 80);
+        BigDecimal price = pricingService.appliedPrice(new BigDecimal("10.00"), 80);
         assertThat(price).isEqualByComparingTo("12.50");
     }
 
     @Test
     void firstThirtyMinutesAreFree() {
-        BigDecimal charge = pricingService.calcularCobranca(new BigDecimal("10.00"), Duration.ofMinutes(30));
+        BigDecimal charge = pricingService.calculateCharge(new BigDecimal("10.00"), Duration.ofMinutes(30));
         assertThat(charge).isEqualByComparingTo("0.00");
     }
 
     @Test
     void chargesFullFirstHourJustAfterFreeWindow() {
-        BigDecimal charge = pricingService.calcularCobranca(new BigDecimal("10.00"), Duration.ofMinutes(31));
+        BigDecimal charge = pricingService.calculateCharge(new BigDecimal("10.00"), Duration.ofMinutes(31));
         assertThat(charge).isEqualByComparingTo("10.00");
     }
 
     @Test
     void roundsUpPartialHoursAfterFreeWindow() {
-        BigDecimal charge = pricingService.calcularCobranca(new BigDecimal("10.00"), Duration.ofMinutes(61));
+        BigDecimal charge = pricingService.calculateCharge(new BigDecimal("10.00"), Duration.ofMinutes(61));
         assertThat(charge).isEqualByComparingTo("10.00");
     }
 
     @Test
     void chargesExactMultipleOfHours() {
-        BigDecimal charge = pricingService.calcularCobranca(new BigDecimal("10.00"), Duration.ofMinutes(120));
+        BigDecimal charge = pricingService.calculateCharge(new BigDecimal("10.00"), Duration.ofMinutes(120));
         assertThat(charge).isEqualByComparingTo("20.00");
     }
 
     @Test
     void negativeMinutesThrowsException() {
         assertThatThrownBy(() ->
-                pricingService.calcularCobranca(new BigDecimal("10.00"), Duration.ofMinutes(-5)))
+                pricingService.calculateCharge(new BigDecimal("10.00"), Duration.ofMinutes(-5)))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }

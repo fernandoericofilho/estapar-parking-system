@@ -1,10 +1,10 @@
 package com.estapar.parking.controller;
 
-import com.estapar.parking.dto.DtoEventoWebhook;
-import com.estapar.parking.exception.ExcecaoGaragemCheio;
-import com.estapar.parking.exception.ExcecaoEventoInvalido;
-import com.estapar.parking.exception.ExcecaoRecursoNaoEncontrado;
-import com.estapar.parking.service.ServicoEstacionamento;
+import com.estapar.parking.dto.WebhookEventDto;
+import com.estapar.parking.exception.GarageFullException;
+import com.estapar.parking.exception.InvalidEventException;
+import com.estapar.parking.exception.ResourceNotFoundException;
+import com.estapar.parking.service.ParkingService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -21,18 +21,18 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(ControladorWebhook.class)
-class ControladorWebhookTest {
+@WebMvcTest(WebhookController.class)
+class WebhookControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockBean
-    private ServicoEstacionamento parkingService;
+    private ParkingService parkingService;
 
     @Test
     void entryEventReturns200OnSuccess() throws Exception {
-        doNothing().when(parkingService).processarEntrada(any());
+        doNothing().when(parkingService).handleEntry(any());
 
         String json = """
                 {
@@ -50,7 +50,7 @@ class ControladorWebhookTest {
 
     @Test
     void parkedEventReturns200OnSuccess() throws Exception {
-        doNothing().when(parkingService).processarEstacionado(any());
+        doNothing().when(parkingService).handleParked(any());
 
         String json = """
                 {
@@ -69,7 +69,7 @@ class ControladorWebhookTest {
 
     @Test
     void exitEventReturns200OnSuccess() throws Exception {
-        doNothing().when(parkingService).processarSaida(any());
+        doNothing().when(parkingService).handleExit(any());
 
         String json = """
                 {
@@ -103,7 +103,7 @@ class ControladorWebhookTest {
 
     @Test
     void garageFullReturns409() throws Exception {
-        doThrow(new ExcecaoGaragemCheio("Garage full")).when(parkingService).processarEntrada(any());
+        doThrow(new GarageFullException("Garage full")).when(parkingService).handleEntry(any());
 
         String json = """
                 {
@@ -122,7 +122,7 @@ class ControladorWebhookTest {
 
     @Test
     void invalidEventThrowsReturns400() throws Exception {
-        doThrow(new ExcecaoEventoInvalido("Invalid event")).when(parkingService).processarEntrada(any());
+        doThrow(new InvalidEventException("Invalid event")).when(parkingService).handleEntry(any());
 
         String json = """
                 {
@@ -141,7 +141,7 @@ class ControladorWebhookTest {
 
     @Test
     void resourceNotFoundReturns404() throws Exception {
-        doThrow(new ExcecaoRecursoNaoEncontrado("Spot not found")).when(parkingService).processarEstacionado(any());
+        doThrow(new ResourceNotFoundException("Spot not found")).when(parkingService).handleParked(any());
 
         String json = """
                 {

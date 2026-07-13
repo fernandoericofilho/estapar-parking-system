@@ -6,22 +6,22 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class RespostaConfiguracaoGaragem {
+public class GarageConfigResponse {
     private List<SectorConfig> garage;
     private List<SpotConfig> spots;
 
     @Data
     public static class SectorConfig {
-        private String setor;
-        private java.math.BigDecimal precoBase;
+        private String sector;
+        private java.math.BigDecimal basePrice;
         @JsonProperty("max_capacity")
-        private Integer capacidadeMaxima;
+        private Integer maxCapacity;
     }
 
     @Data
     public static class SpotConfig {
         private Long id;
-        private String setor;
+        private String sector;
         private Double lat;
         private Double lng;
     }

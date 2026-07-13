@@ -5,18 +5,18 @@ import lombok.Data;
 import java.time.OffsetDateTime;
 
 @Data
-public class DtoEventoWebhook {
+public class WebhookEventDto {
     @JsonProperty("license_plate")
-    private String placa;
+    private String licensePlate;
 
     @JsonProperty("event_type")
-    private String tipoEvento;
+    private String eventType;
 
     @JsonProperty("entry_time")
-    private OffsetDateTime horarioEntrada;
+    private OffsetDateTime entryTime;
 
     @JsonProperty("exit_time")
-    private OffsetDateTime horarioSaida;
+    private OffsetDateTime exitTime;
 
     private Double lat;
     private Double lng;

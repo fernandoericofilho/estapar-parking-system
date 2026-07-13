@@ -12,20 +12,20 @@ import java.util.Map;
 
 @RestControllerAdvice
 @Slf4j
-public class TratadorExcecaoGlobal {
+public class GlobalExceptionHandler {
 
-    @ExceptionHandler(ExcecaoRecursoNaoEncontrado.class)
-    public ResponseEntity<Map<String, Object>> handleNotFound(ExcecaoRecursoNaoEncontrado ex) {
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex) {
         return build(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
-    @ExceptionHandler(ExcecaoGaragemCheio.class)
-    public ResponseEntity<Map<String, Object>> handleGarageFull(ExcecaoGaragemCheio ex) {
+    @ExceptionHandler(GarageFullException.class)
+    public ResponseEntity<Map<String, Object>> handleGarageFull(GarageFullException ex) {
         return build(HttpStatus.CONFLICT, ex.getMessage());
     }
 
-    @ExceptionHandler(ExcecaoEventoInvalido.class)
-    public ResponseEntity<Map<String, Object>> handleInvalidEvent(ExcecaoEventoInvalido ex) {
+    @ExceptionHandler(InvalidEventException.class)
+    public ResponseEntity<Map<String, Object>> handleInvalidEvent(InvalidEventException ex) {
         return build(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 

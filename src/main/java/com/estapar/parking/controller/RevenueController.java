@@ -1,7 +1,7 @@
 package com.estapar.parking.controller;
 
-import com.estapar.parking.dto.DtoReceita;
-import com.estapar.parking.service.ServicoReceita;
+import com.estapar.parking.dto.RevenueDto;
+import com.estapar.parking.service.RevenueService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
@@ -12,14 +12,14 @@ import java.time.LocalDate;
 @RestController
 @RequestMapping("/revenue")
 @RequiredArgsConstructor
-public class ControladorReceita {
+public class RevenueController {
 
-    private final ServicoReceita revenueService;
+    private final RevenueService revenueService;
 
     @GetMapping
-    public ResponseEntity<DtoReceita> obterReceita(
+    public ResponseEntity<RevenueDto> getRevenue(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
-            @RequestParam String setor) {
-        return ResponseEntity.ok(revenueService.obterReceita(date, setor));
+            @RequestParam String sector) {
+        return ResponseEntity.ok(revenueService.getRevenue(date, sector));
     }
 }

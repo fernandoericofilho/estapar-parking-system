@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
-public class DtoReceita {
+public class RevenueDto {
     private BigDecimal amount;
     private String currency = "BRL";
     private LocalDateTime timestamp;

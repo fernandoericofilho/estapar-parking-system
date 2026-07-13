@@ -18,23 +18,33 @@ Backend para gerenciamento de estacionamento - Teste Técnico Estapar.
 
 ## Setup
 
-### 1. Iniciar banco de dados
+### Opção 1: Com MySQL + Docker (Produção) 🐳
 
 ```bash
+# 1. Iniciar banco de dados
 docker-compose up -d
-```
 
-### 2. Iniciar o simulador (em outro terminal)
-
-```bash
+# 2. Iniciar o simulador (em outro terminal)
 docker run -d --network="host" cfontes0estapar/garage-sim:1.0.0
-```
 
-### 3. Build e execução
-
-```bash
+# 3. Build e execução
 ./gradlew bootRun
 ```
+
+### Opção 2: Com H2 Database (Desenvolvimento Local) ✅ SEM DOCKER
+
+**Mais rápido e não requer Docker/WSL2:**
+
+```bash
+# 1. Build e execução com H2
+./gradlew bootRun --args='--spring.profiles.active=h2'
+```
+
+Banco H2 em memória (reseta a cada restart):
+- Acesso console: http://localhost:3003/h2-console
+- URL JDBC: `jdbc:h2:mem:parking_db;MODE=MySQL`
+- User: `sa`
+- Password: (deixar em branco)
 
 A API estará disponível em `http://localhost:3003` (a porta 3003 é a esperada pelo simulador para o webhook).
 
