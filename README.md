@@ -133,17 +133,72 @@ Variáveis pré-configuradas:
 
 ## 🏗️ Arquitetura
 
+### Estrutura de Pacotes
+
 ```
 src/main/java/com/estapar/parking/
-├── controller/      # REST Controllers (Webhook, Revenue)
-├── service/         # Lógica de negócio (Parking, Pricing, Revenue)
-├── domain/          # Entidades JPA (ParkingSpot, Sector, Vehicle)
-├── repository/      # Data access
-├── dto/             # Data transfer objects (Webhook, Revenue)
-├── exception/       # Exceções customizadas
-├── client/          # Cliente do simulador
-└── config/          # Configuração (inicialização da garagem)
+├── controller/                    # REST API
+│   ├── WebhookController.java     # Recebe eventos ENTRY/PARKED/EXIT
+│   ├── RevenueController.java     # Endpoint de faturamento
+│   └── response/
+│       └── RevenueResponse.java   # DTO de resposta HTTP
+├── service/                       # Lógica de Negócio
+│   ├── ParkingService.java        # Fluxo de estacionamento
+│   ├── PricingService.java        # Cálculo dinâmico de preços
+│   └── RevenueService.java        # Agregação de receita
+├── domain/                        # Entidades JPA (Banco de Dados)
+│   ├── Sector.java                # Setor com capacidade/ocupação
+│   ├── ParkingSpot.java           # Vaga individual
+│   └── Vehicle.java               # Registro de veículo
+├── repository/                    # Data Access Layer
+│   ├── SectorRepository.java
+│   ├── ParkingSpotRepository.java
+│   └── VehicleRepository.java
+├── dto/                           # Data Transfer Objects (entrada)
+│   ├── WebhookEventDto.java       # Eventos do simulador
+│   └── GarageConfigResponse.java  # Configuração da garagem
+├── exception/                     # Tratamento de Erros
+│   ├── GlobalExceptionHandler.java # @RestControllerAdvice (global)
+│   ├── GarageFullException.java    # Garagem 100% cheia
+│   ├── InvalidEventException.java  # Evento inválido
+│   └── ResourceNotFoundException.java
+├── client/                        # Integração Externa
+│   └── GarageSimulatorClient.java # Cliente HTTP do simulador
+└── config/                        # Configuração da App
+    ├── GarageInitializer.java     # Carrega config do simulador
+    └── TestDataInitializer.java   # Popula dados (apenas H2)
 ```
+
+### Fluxo de Dados
+
+```
+Simulador (HTTP)
+      ↓
+WebhookController (POST /webhook)
+      ↓
+ParkingService (valida + processa)
+      ↓
+PricingService (calcula preço dinâmico)
+      ↓
+Repositories (persiste no banco)
+      ↓
+RevenueService (agrega receita)
+      ↓
+Client (HTTP 200/400/409)
+```
+
+### Responsabilidades por Pacote
+
+| Pacote | Responsabilidade | Exemplo |
+|--------|-----------------|---------|
+| **controller** | Expõe endpoints HTTP | POST /webhook, GET /revenue |
+| **service** | Lógica de negócio | Validar entrada, calcular preço, agregrar receita |
+| **domain** | Modelos de banco de dados | Sector, Vehicle, ParkingSpot (JPA entities) |
+| **repository** | Acesso aos dados | Queries SQL via Spring Data JPA |
+| **dto** | Objetos de entrada | WebhookEventDto (dados do simulador) |
+| **exception** | Erros da aplicação | GlobalExceptionHandler, custom exceptions |
+| **client** | Integração externa | Busca configuração inicial do simulador |
+| **config** | Setup da aplicação | Inicializa dados, carrega configuração |
 
 ---
 
@@ -276,6 +331,19 @@ docker-compose ps
 # Se não, iniciar:
 docker-compose up -d
 ```
+
+---
+
+## 🚀 Skills Customizadas Disponíveis
+
+Este projeto pode ser expandido com skills customizadas:
+
+- **kotlin-specialist** — Refatoração para Kotlin com coroutines
+- **angular-component** — Dashboard frontend em Angular
+- **playwright-cli** — Testes E2E automatizados
+- **find-skills** — Descobrir mais skills
+
+👉 Veja [`SKILLS.md`](SKILLS.md) para detalhes de como usar.
 
 ---
 
