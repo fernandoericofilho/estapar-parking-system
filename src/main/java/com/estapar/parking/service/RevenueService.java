@@ -1,6 +1,6 @@
 package com.estapar.parking.service;
 
-import com.estapar.parking.dto.RevenueDto;
+import com.estapar.parking.controller.response.RevenueResponse;
 import com.estapar.parking.repository.SectorRepository;
 import com.estapar.parking.repository.VehicleRepository;
 import com.estapar.parking.exception.ResourceNotFoundException;
@@ -18,11 +18,11 @@ public class RevenueService {
     private final VehicleRepository vehicleRepository;
     private final SectorRepository sectorRepository;
 
-    public RevenueDto getRevenue(LocalDate date, String sector) {
+    public RevenueResponse getRevenue(LocalDate date, String sector) {
         sectorRepository.findByName(sector)
                 .orElseThrow(() -> new ResourceNotFoundException("Unknown sector: " + sector));
 
         var amount = vehicleRepository.sumRevenueBySectorAndDate(sector, date);
-        return new RevenueDto(amount, "BRL", LocalDateTime.now(ZoneOffset.UTC));
+        return new RevenueResponse(amount, "BRL", LocalDateTime.now(ZoneOffset.UTC));
     }
 }

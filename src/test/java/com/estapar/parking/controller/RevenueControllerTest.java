@@ -1,6 +1,6 @@
 package com.estapar.parking.controller;
 
-import com.estapar.parking.dto.RevenueDto;
+import com.estapar.parking.controller.response.RevenueResponse;
 import com.estapar.parking.service.RevenueService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +30,7 @@ class RevenueControllerTest {
     @Test
     void returnsRevenueForSectorAndDate() throws Exception {
         when(revenueService.getRevenue(eq(LocalDate.of(2025, 1, 1)), eq("A")))
-                .thenReturn(new RevenueDto(new BigDecimal("150.00"), "BRL", LocalDateTime.now()));
+                .thenReturn(new RevenueResponse(new BigDecimal("150.00"), "BRL", LocalDateTime.now()));
 
         mockMvc.perform(get("/revenue").param("date", "2025-01-01").param("sector", "A"))
                 .andExpect(status().isOk())

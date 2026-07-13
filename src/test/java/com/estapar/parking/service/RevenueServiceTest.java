@@ -1,6 +1,6 @@
 package com.estapar.parking.service;
 
-import com.estapar.parking.dto.RevenueDto;
+import com.estapar.parking.controller.response.RevenueResponse;
 import com.estapar.parking.exception.ResourceNotFoundException;
 import com.estapar.parking.repository.SectorRepository;
 import com.estapar.parking.repository.VehicleRepository;
@@ -42,7 +42,7 @@ class RevenueServiceTest {
         when(vehicleRepository.sumRevenueBySectorAndDate("A", LocalDate.of(2025, 1, 1)))
                 .thenReturn(new BigDecimal("150.50"));
 
-        RevenueDto result = revenueService.getRevenue(LocalDate.of(2025, 1, 1), "A");
+        RevenueResponse result = revenueService.getRevenue(LocalDate.of(2025, 1, 1), "A");
 
         assertThat(result.getAmount()).isEqualByComparingTo("150.50");
         assertThat(result.getCurrency()).isEqualTo("BRL");
@@ -58,7 +58,7 @@ class RevenueServiceTest {
         when(vehicleRepository.sumRevenueBySectorAndDate("A", LocalDate.of(2025, 1, 1)))
                 .thenReturn(BigDecimal.ZERO);
 
-        RevenueDto result = revenueService.getRevenue(LocalDate.of(2025, 1, 1), "A");
+        RevenueResponse result = revenueService.getRevenue(LocalDate.of(2025, 1, 1), "A");
 
         assertThat(result.getAmount()).isEqualByComparingTo("0.00");
     }
