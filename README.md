@@ -158,7 +158,7 @@ src/main/java/com/estapar/parking/
 │   └── VehicleRepository.java
 ├── dto/                           # Data Transfer Objects (entrada)
 │   ├── WebhookEventDto.java       # Eventos do simulador
-│   └── GarageConfigResponse.java  # Configuração da garagem
+│   └── GarageConfigDto.java       # Configuração da garagem
 ├── exception/                     # Tratamento de Erros
 │   ├── GlobalExceptionHandler.java # @RestControllerAdvice (global)
 │   ├── GarageFullException.java    # Garagem 100% cheia
