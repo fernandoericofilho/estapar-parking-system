@@ -6,7 +6,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class GarageConfigResponse {
+public class GarageConfigDto {
     private List<SectorConfig> garage;
     private List<SpotConfig> spots;
 

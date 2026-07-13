@@ -3,7 +3,7 @@ package com.estapar.parking.config;
 import com.estapar.parking.client.GarageSimulatorClient;
 import com.estapar.parking.domain.ParkingSpot;
 import com.estapar.parking.domain.Sector;
-import com.estapar.parking.dto.GarageConfigResponse;
+import com.estapar.parking.dto.GarageConfigDto;
 import com.estapar.parking.repository.ParkingSpotRepository;
 import com.estapar.parking.repository.SectorRepository;
 import lombok.RequiredArgsConstructor;
@@ -25,14 +25,14 @@ public class GarageInitializer implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        GarageConfigResponse config = garageSimulatorClient.fetchGarageConfig();
+        GarageConfigDto config = garageSimulatorClient.fetchGarageConfig();
         if (config == null || config.getGarage() == null) {
             log.warn("Simulator returned no garage configuration; skipping initialization");
             return;
         }
 
         Map<String, Sector> sectorsByName = new HashMap<>();
-        for (GarageConfigResponse.SectorConfig sectorConfig : config.getGarage()) {
+        for (GarageConfigDto.SectorConfig sectorConfig : config.getGarage()) {
             Sector sector = sectorRepository.findByName(sectorConfig.getSector())
                     .orElseGet(Sector::new);
             sector.setName(sectorConfig.getSector());
@@ -49,7 +49,7 @@ public class GarageInitializer implements CommandLineRunner {
         }
 
         if (config.getSpots() != null) {
-            for (GarageConfigResponse.SpotConfig spotConfig : config.getSpots()) {
+            for (GarageConfigDto.SpotConfig spotConfig : config.getSpots()) {
                 Sector sector = sectorsByName.get(spotConfig.getSector());
                 if (sector == null) {
                     log.warn("Spot {} references unknown sector {}", spotConfig.getId(), spotConfig.getSector());

@@ -1,6 +1,6 @@
 package com.estapar.parking.client;
 
-import com.estapar.parking.dto.GarageConfigResponse;
+import com.estapar.parking.dto.GarageConfigDto;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -17,12 +17,12 @@ public class GarageSimulatorClient {
         this.restClient = RestClient.builder().baseUrl(simulatorUrl).build();
     }
 
-    public GarageConfigResponse fetchGarageConfig() {
+    public GarageConfigDto fetchGarageConfig() {
         try {
             return restClient.get()
                     .uri("/garage")
                     .retrieve()
-                    .body(GarageConfigResponse.class);
+                    .body(GarageConfigDto.class);
         } catch (RestClientException e) {
             log.warn("Failed to fetch garage configuration from simulator: {}", e.getMessage());
             return null;
