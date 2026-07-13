@@ -111,16 +111,18 @@ Retorna:
 # Relatório em: build/reports/jacoco/test/html/index.html
 ```
 
+👉 **Veja [`docs/testing/`](docs/testing/) para documentação completa de testes**
+
 ---
 
 ## 📮 Postman Collection
 
-Arquivo: `Estapar-API.postman_collection.json`
+Arquivo: [`docs/postman/Estapar-API.postman_collection.json`](docs/postman/Estapar-API.postman_collection.json)
 
 **Como importar:**
 1. Abra Postman
 2. Clique em **Import**
-3. Selecione `Estapar-API.postman_collection.json`
+3. Selecione `docs/postman/Estapar-API.postman_collection.json`
 4. Endpoints prontos para testar!
 
 Variáveis pré-configuradas:
@@ -334,6 +336,17 @@ docker-compose up -d
 
 ---
 
+## 📚 Documentação e Recursos
+
+Toda a documentação está organizada por tópico:
+
+| Pasta | Descrição |
+|-------|-----------|
+| [`docs/postman/`](docs/postman/) | Collection Postman pré-configurada para testar endpoints |
+| [`docs/testing/`](docs/testing/) | Guia de testes, cobertura, QA report |
+| [`.claude/skills/`](.claude/skills/) | Skills customizadas disponíveis |
+| [`DESAFIO.md`](DESAFIO.md) | Especificação original do teste técnico |
+
 ## 🚀 Skills Customizadas Disponíveis
 
 Este projeto pode ser expandido com skills customizadas:
@@ -343,7 +356,7 @@ Este projeto pode ser expandido com skills customizadas:
 - **playwright-cli** — Testes E2E automatizados
 - **find-skills** — Descobrir mais skills
 
-👉 Veja [`SKILLS.md`](SKILLS.md) para detalhes de como usar.
+👉 Veja [`.claude/skills/SKILLS.md`](.claude/skills/SKILLS.md) para detalhes de como usar.
 
 ---
 
